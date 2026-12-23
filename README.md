@@ -2,24 +2,40 @@
 
 Inspect local network conditions and explain observed risk indicators using a score and an event log.
 
-[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/netguard-x-android-app/releases/tag/debug-1) &middot; [Build instructions](#build-and-install) &middot; [End-to-end verification](#end-to-end-verification)
+[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/netguard-x-network-auditor/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
 
 ## End-to-End Architecture
 
 Traffic counters measure bytes. The score is a heuristic based on observed signals and cannot establish that a network is safe.
 
 ```mermaid
-flowchart TD
-    A["Compose dashboard"] -->|User Input / Trigger| B["NetworkMonitor and TrafficMonitor"]
-    B -->|Validation & Processing| C["ThreatDetectionEngine and SecurityScoreEngine"]
-    C -->|Persistence / System Output| D["Room events and score display"]
-    classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef core fill:#f1f5f9,stroke:#475569,color:#0f172a
-    classDef result fill:#ccfbf1,stroke:#0f766e,color:#134e4a
-    class A input
-    class B,C core
-    class D result
+flowchart LR
+    subgraph UI["Jetpack Compose Dashboard"]
+        Dash["Security Score & Network Card"]
+        Tools["Pre-Scan / LAN Audit / Events"]
+    end
+    subgraph Mon["Network Telemetry"]
+        NM["NetworkMonitor (ConnectivityManager)"]
+        TM["TrafficMonitor (TrafficStats)"]
+    end
+    subgraph Sec["Analysis & Storage"]
+        TDE["ThreatDetectionEngine"]
+        SSE["SecurityScoreEngine"]
+        Room["Room Security Event DB"]
+    end
+    NM --> TDE --> SSE --> Dash
+    TM --> SSE
+    TDE --> Room --> Tools
 ```
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Language** | Kotlin |
+| **UI Framework** | Jetpack Compose + Material 3 |
+| **Core APIs & Libraries** | ConnectivityManager, NetworkCapabilities, TrafficStats, Room DB, Heuristic Risk Engine |
+| **Build System** | Gradle Kotlin DSL + JDK 21 |
 
 ## Annotated UI Walkthrough
 
@@ -36,22 +52,22 @@ Each numbered red circle highlights the interactive component and its role in th
 | **4** | Module Navigation | Switches across Dashboard, Pre-Scan, Scanner, Devices, Monitor, and Events. |
 
 
-## Build and install
+## Build and Install
 
-Use JDK 21, Android Studio and an Android SDK. Install the SDK platform listed below, accept its licenses and set ANDROID_HOME. Gradle downloads dependencies on the first build. No API key is required for the default build.
+Use **JDK 21**, Android Studio, and an Android SDK with the target platform installed. Gradle downloads dependencies automatically on the first build, and no API key is required for the default build.
 
 | Module | Application ID | Minimum API | Compile API | Source |
 |---|---|---|---|---|
-| app | `com.netguardx.app` | 26 | 34 | [Kotlin](app/src/main/java) |
+| `app` | `com.netguardx.app` | 26 | 34 | [Kotlin](app/src/main/java) |
 
 ```sh
-git clone https://github.com/YeshwanthRajSelvaraj/netguard-x-android-app.git
-cd netguard-x-android-app
+git clone https://github.com/YeshwanthRajSelvaraj/netguard-x-network-auditor.git
+cd netguard-x-network-auditor
 ./gradlew assembleDebug testDebugUnitTest
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-On Windows use `gradlew.bat` instead of `./gradlew`. Connect one test device or boot an emulator before running adb. Locally generated debug keys can differ from the release key. Uninstalling a mismatched build removes its local data.
+On Windows, use `gradlew.bat` instead of `./gradlew`. Connect a physical device or boot an emulator before running `adb`.
 
 ## End-to-End Verification
 
@@ -59,6 +75,8 @@ Open the dashboard, inspect network details and compare events after changing yo
 
 ### Verification Checklist
 
-Record the Android API level, granted permissions, test inputs, expected result, and observed result. Repeat after restarting the activity to confirm state persistence. Distinguish a denied permission or unavailable sensor from a logic error. Gradle reports `NO-SOURCE` when a module has no unit tests.
+- Record the Android API level, granted runtime permissions, test inputs, expected outcome, and observed behavior.
+- Restart the activity or process to confirm state persistence where applicable.
+- Distinguish denied permissions or unavailable emulator sensors from application logic errors.
 
 Debug builds are provided for local testing and verification.
