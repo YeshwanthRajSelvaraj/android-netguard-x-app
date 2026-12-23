@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#0A0E17"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- Shield Outline -->
+    <path
+        android:fillColor="#121824"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="2.5"
+        android:pathData="M54,16 L84,30 L84,58 C84,76 68,90 54,96 C40,90 24,76 24,58 L24,30 Z" />
+    <!-- Radar Arc 1 -->
+    <path
+        android:strokeColor="#00E676"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M38,50 A18,18 0 0,1 70,50" />
+    <!-- Radar Arc 2 -->
+    <path
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M44,56 A11,11 0 0,1 64,56" />
+    <!-- Center Core Point -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M54,60m-3.5,0a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0" />
+</vector>

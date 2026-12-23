@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">NetGuard-X</string>
+    <string name="app_tagline">Network Security &amp; Threat Detection</string>
+    <string name="monitoring_active">Monitoring Active</string>
+    <string name="monitoring_inactive">Monitoring Paused</string>
+    <string name="notification_channel_name">Network Security Monitoring</string>
+    <string name="notification_channel_desc">Persistent real-time network security status</string>
+    <string name="alerts_channel_name">Threat &amp; Security Alerts</string>
+    <string name="alerts_channel_desc">High-priority alerts for suspicious network activities</string>
+</resources>
