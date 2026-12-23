@@ -2,7 +2,7 @@
 
 Inspect local network conditions and explain observed risk indicators using a score and an event log.
 
-[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/netguard-x-network-auditor/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
+[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-netguard-x-app/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
 
 ## End-to-End Architecture
 
@@ -61,8 +61,8 @@ Use **JDK 21**, Android Studio, and an Android SDK with the target platform inst
 | `app` | `com.netguardx.app` | 26 | 34 | [Kotlin](app/src/main/java) |
 
 ```sh
-git clone https://github.com/YeshwanthRajSelvaraj/netguard-x-network-auditor.git
-cd netguard-x-network-auditor
+git clone https://github.com/YeshwanthRajSelvaraj/android-netguard-x-app.git
+cd android-netguard-x-app
 ./gradlew assembleDebug testDebugUnitTest
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
