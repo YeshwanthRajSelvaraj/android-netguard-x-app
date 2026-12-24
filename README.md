@@ -80,3 +80,7 @@ Open the dashboard, inspect network details and compare events after changing yo
 - Distinguish denied permissions or unavailable emulator sensors from application logic errors.
 
 Debug builds are provided for local testing and verification.
+
+---
+
+If you find this project useful, please consider giving it a ⭐ star!
